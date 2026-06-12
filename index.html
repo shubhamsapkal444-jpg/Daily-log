@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="theme-color" content="#1C2B26">
+<title>Daily Register — Legal Metrology, Mahad</title>
+<style>
+:root{
+  --paper:#F2F4EF; --card:#FBFCF9; --ink:#1C2B26; --ink2:#52635C;
+  --rule:#D8DED6; --seal:#9E3B2F; --brass:#A8842C; --green:#1F6F43;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--paper);color:var(--ink);font:16px/1.45 -apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:84px}
+header{background:var(--ink);color:#EDEFE9;padding:14px 16px 12px;position:sticky;top:0;z-index:5}
+header h1{font-family:Georgia,'Times New Roman',serif;font-size:19px;font-weight:700;letter-spacing:.3px}
+header .sub{font-size:12px;color:#A9B6AF;margin-top:2px;letter-spacing:.5px;text-transform:uppercase}
+header .sealmark{float:right;width:40px;height:40px;border:2px solid var(--brass);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-size:11px;color:var(--brass);text-align:center;line-height:1.05;margin-top:2px}
+main{padding:14px 14px 0;max-width:680px;margin:0 auto}
+.tabs{position:fixed;bottom:0;left:0;right:0;background:var(--ink);display:flex;z-index:10;padding-bottom:env(safe-area-inset-bottom)}
+.tabs button{flex:1;background:none;border:0;color:#8FA098;font:600 11px/1.2 inherit;padding:10px 2px 12px;cursor:pointer}
+.tabs button .ic{display:block;font-size:19px;margin-bottom:3px}
+.tabs button.on{color:#F2E7C9}
+.tabs button.on .ic{transform:translateY(-1px)}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:16px;margin-bottom:14px;box-shadow:0 1px 2px rgba(28,43,38,.05)}
+h2{font-family:Georgia,serif;font-size:17px;margin-bottom:12px;border-bottom:2px solid var(--ink);padding-bottom:6px}
+label{display:block;font-size:12px;font-weight:700;color:var(--ink2);letter-spacing:.4px;text-transform:uppercase;margin:12px 0 4px}
+input,select,textarea{width:100%;padding:11px 12px;border:1px solid var(--rule);border-radius:8px;background:#fff;font:16px inherit;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--green);border-color:var(--green)}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.btn{display:block;width:100%;padding:14px;margin-top:16px;border:0;border-radius:9px;background:var(--green);color:#fff;font:700 16px inherit;cursor:pointer}
+.btn:active{transform:scale(.99)}
+.btn.red{background:var(--seal)}.btn.ghost{background:none;border:1.5px solid var(--ink);color:var(--ink)}
+.toggle{display:flex;border:1px solid var(--rule);border-radius:8px;overflow:hidden}
+.toggle button{flex:1;padding:11px;border:0;background:#fff;font:600 15px inherit;color:var(--ink2);cursor:pointer}
+.toggle button.on{background:var(--ink);color:#fff}
+.stamp{position:fixed;inset:0;display:none;align-items:center;justify-content:center;pointer-events:none;z-index:50}
+.stamp .s{width:150px;height:150px;border:5px double var(--seal);border-radius:50%;color:var(--seal);display:flex;align-items:center;justify-content:center;font:700 17px Georgia,serif;text-align:center;transform:rotate(-14deg);background:rgba(251,252,249,.92);box-shadow:0 4px 24px rgba(0,0,0,.18)}
+@keyframes stampin{0%{transform:rotate(-14deg) scale(2.4);opacity:0}55%{transform:rotate(-14deg) scale(.95);opacity:1}75%{transform:rotate(-14deg) scale(1.04)}100%{transform:rotate(-14deg) scale(1)}}
+.stamp.go{display:flex}.stamp.go .s{animation:stampin .5s ease-out}
+@media (prefers-reduced-motion:reduce){.stamp.go .s{animation:none}}
+.rec{border-bottom:1px solid var(--rule);padding:10px 2px;display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.rec b{font-size:15px}.rec .m{font-size:12.5px;color:var(--ink2);margin-top:2px}
+.rec .amt{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.rec .del{background:none;border:0;color:var(--seal);font-size:18px;cursor:pointer;padding:2px 6px}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kpi{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:12px}
+.kpi .v{font:700 22px Georgia,serif;font-variant-numeric:tabular-nums}
+.kpi .l{font-size:11px;color:var(--ink2);text-transform:uppercase;letter-spacing:.5px;margin-top:2px}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:8px}
+th,td{border:1px solid var(--rule);padding:6px 8px;text-align:left}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+th{background:#E9EDE7;font-size:11.5px;text-transform:uppercase;letter-spacing:.4px}
+.hint{font-size:13px;color:var(--ink2);margin-top:8px}
+.empty{text-align:center;color:var(--ink2);padding:26px 10px;font-size:14px}
+.tag{display:inline-block;font-size:11px;font-weight:700;color:var(--seal);border:1px solid var(--seal);border-radius:4px;padding:1px 6px;margin-left:6px;vertical-align:middle}
+.view{display:none}.view.on{display:block}
+details{border:1px solid var(--rule);border-radius:8px;padding:0 12px;margin-top:10px;background:#fff}
+summary{font-weight:700;padding:11px 0;cursor:pointer;font-size:14px}
+.tw{overflow-x:auto;margin-top:8px}
+.mi{padding:6px;font-size:14px;min-width:64px}
+.rtab{font-size:12px}.rtab th,.rtab td{padding:4px 6px}
+.rh{font-family:Georgia,serif;font-size:16px;text-align:center;margin:18px 0 2px;font-weight:700}
+.rsub{text-align:center;font-size:12.5px;margin-bottom:8px}
+.sig{text-align:right;font-weight:700;font-size:13px;margin:14px 4px 4px}
+.rsec{background:#fff;border:1px solid var(--rule);border-radius:10px;padding:12px;margin-bottom:14px}
+@media print{
+ body.prnt *{visibility:hidden}
+ body.prnt #rpt,body.prnt #rpt *{visibility:visible}
+ body.prnt #rpt{position:absolute;top:0;left:0;width:100%}
+ .rsec{border:none;page-break-after:always}
+ .rsec:last-child{page-break-after:auto}
+ body{padding:0;background:#fff}
+}
+</style>
+<script>
+(function(){
+  var I192="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABS3GwHAAAGN0lEQVR4nO3dwXEbORRF0a8plaPw2htH5DwUhvNQjtp4FqouS3RLIrrRwHt49wQwbuLjAqRMax6+//zxp4BQ/81+AGAmAkA0AkA0AkA0AkA0AkA0AkA0AkA0AkA0AkA0AkA0AkA0AkA0AkA0AkA0AkA0AkA0AkA0AkA0AkA0AkA0AkA0AkC0x9kPsLrfv76d/m88Pb90eBLseeAXY/XRY6O3IozzCOCgGRv+KwTRjgDupLjhv0IQXyOATzhu+o8Qwz4C2LHSxr9FCO8RwBsrb/xbhPCKACpr499KDyE6gOSNfys1hMgA2PgfSwshKoBZG//MpnJ8ZicRAYzaRCM3zYqvaYblA7hyoyhtjpTX2dvSAVyxKRw2Q+rrPmLJAHpvAOfhsxafWy6AngNfadisy76lAug15JUGfIs1em+JABhqO9bslX0A/Iurc9LXzzqAs8NzHlxvqWtpG4DzwD57dtXnuodjBJYBnBnUrCEdeWanZ924RWD3a1Ech3P0mR2/B+T2RUOrG8Bt87v/7N1tvY+wCeDoMNxO/c+4vRaHCCzeArkN4Kq3AW5viRzeDlkEcITD6eNk1fWUD8DppydV1596M0/VI+uqfgtIB8Dmn/vn7FktAtkA3DZ/kpUikA2gFZt/rFXWWzKA1tNCYRijTziFE7V13RWe+ZZcAI6bP5l7BFIBqC0OrqE0Z6kAWnH6a3Ceg0wAvPXx5vpWSCaAFmx+TY5zkQhA5TTAWApzlwigheopM/q5WIc+pgfQcgq4LW6qljnNvgWmBwDMNDWA1U7/Uc+42lrMvAW4ATq7enM6bH4n0wJY7fTHvxxuAW6AC1wVLAdBf1MCSDj9ez93wjrMuAUeh/+JQbbhJ/x6EVfDb4CE0//W0deR+PpH3wLcAIO83QSqvxs0kWwAK2+ElV/bR56eX6b/re+eoQEoLkBvI17j6gH9/vVt2Gvkx6CIJhnA6idcKsW5SgbgKuEXY61mWAAMDS1G7Re5G0DxmkQ/avOVCwAYiQAQbUgACe//E3814tVGvEapG0Dt/SGuoTRnqQCA0QgA0QgA0Qigg1kfSBM+CF/t8gAYEs64ev/I3ABKPxnA9VTmLRMAMAMBIBoBIBoBnDT7Q/7sP98dASAaASAaASAaASAaAZyg8gFU5TkcEQCiEQCiEQCiEQCiEcBBah881Z7HhUwADDCLyrwvD0Dle9/wdPX+kbkBgBkIANEI4ACV96+3VJ9LGQEgmlQAnGAZlOY8JAB+EoQjRuwbqRsAGI0AGild33vUn0+NXAAMcG1q8x0WAJ8D0IL/UTYwgGQAatck+lCcq2QAqhQHuMflORUMDYDPAbjHyH0iewNwiq1FdZ6yAQAjDA+g5XpTPTXQpmWOo98mcwMg2pQAHG8Blee4l8rzKp/+VdwACDctAMdbAG3UT/8qbgCEmxoAt8C6HE7/Km6Au7jG5/rcI00PgFtgPS6nf5VAAK2IQJvbfCQCmH0KYA6FuUsE0MrtlEnhOBeZAFpPg1GL7TjUt1TXSeH0rxIK4Aj3zbkK5zk8zn6At56eX7ovpvNwejm7Br1Pa5XTv0rwBlB9K4R9rm99NnIBVBGBC/fNXyUawBFEMNYq6y0bwJHTYpWhqDuyzoqnf5VwAFVEoGilzV8lHkAVEShZbfNXGQRwFBH0tep6Pnz/+ePP7Ie4x6oDWJn66V9ldAM4LCb+cpmXTQBVPouazmlOVgFUeS1uIrf52AVQ5bfIKRznYvMheI/al7ycpa6ldQBVfX465Dq8HtLXzz6Aqn4/InUeZCvW7NUSAWwY6tdYo/eWCqCq71+YrTLkKtblI8sFUNX/b42dB85afG7JADZXfH3CYQOkvu4jlg6g6trvECltipTX2dvyAVSN+yLdyI2y4muaISKAzaxvlJ7ZRI7P7CQqgA1frf5YysbfRAawIYS/0jb+JjqATXIIqRt/QwBvJIWQvvE3BLBj5RDY+O8RwCdWCoGNv48A7uQYA5v+awRwkGIQbPh2BNDJjCDY8OcRwMXS/8WVOgJANMvfCgH0QgCIRgCIRgCIRgCIRgCIRgCIRgCIRgCIRgCIRgCIRgCIRgCIRgCIRgCIRgCIRgCIRgCIRgCIRgCIRgCIRgCI9j9B323UdqUrKgAAAABJRU5ErkJggg==";
+  var I512="data:image/png;base64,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";
+  var man={name:"Daily Register - Legal Metrology Mahad",short_name:"Daily Register",
+    start_url:location.href, scope:location.href.replace(/[^/]*$/,""),
+    display:"standalone", background_color:"#1C2B26", theme_color:"#1C2B26",
+    icons:[{src:I192,sizes:"192x192",type:"image/png"},{src:I512,sizes:"512x512",type:"image/png"}]};
+  var l=document.createElement("link"); l.rel="manifest";
+  l.href="data:application/manifest+json,"+encodeURIComponent(JSON.stringify(man));
+  document.head.appendChild(l);
+  var a=document.createElement("link"); a.rel="apple-touch-icon"; a.href=I192;
+  document.head.appendChild(a);
+})();
+</script>
+</head>
+<body>
+<header>
+  <div class="sealmark">ILM<br>MHD</div>
+  <h1>Daily Register</h1>
+  <div class="sub">Legal Metrology · Mahad Division · Raigad-2 · v3</div>
+</header>
+
+<div class="stamp" id="stamp"><div class="s" id="stampTxt">ENTRY<br>RECORDED</div></div>
+
+<main>
+
+<!-- ENTRY -->
+<section class="view on" id="v-entry">
+  <div class="card">
+    <h2>New Inspection / Verification</h2>
+    <div class="row">
+      <div><label>Date</label><input type="date" id="e-date"></div>
+      <div><label>Inspection?</label>
+        <div class="toggle" id="e-insp"><button class="on" data-v="1">Yes</button><button data-v="0">No</button></div>
+      </div>
+    </div>
+    <label>Establishment name</label><input id="e-name" placeholder="e.g. Shree Sweets, Mahad">
+    <label>Trade (I-2 category)</label><select id="e-trade"></select>
+    <label>Payer type (I-3 category)</label><select id="e-payer"></select>
+    <div class="row">
+      <div><label>Verification ₹</label><input type="number" id="e-vfee" inputmode="numeric" placeholder="0"></div>
+      <div><label>Additional ₹</label><input type="number" id="e-afee" inputmode="numeric" placeholder="0"></div>
+      <div><label>Others ₹</label><input type="number" id="e-ofee" inputmode="numeric" placeholder="0"></div>
+    </div>
+    <label>Case booked</label><select id="e-case"></select>
+    <div id="e-caseblock" style="display:none">
+      <div class="row">
+        <div><label>Compounded?</label>
+          <div class="toggle" id="e-comp"><button data-v="Yes">Yes</button><button class="on" data-v="No">No</button></div>
+        </div>
+        <div><label>Compounding fee ₹</label><input type="number" id="e-cfee" inputmode="numeric" placeholder="0"></div>
+      </div>
+    </div>
+    <label>Remarks</label><input id="e-rem" placeholder="optional">
+    <button class="btn" onclick="saveEntry()">Record entry</button>
+  </div>
+</section>
+
+<!-- STAMPING -->
+<section class="view" id="v-stamp">
+  <div class="card">
+    <h2>Instruments Stamped (I-4)</h2>
+    <label>Date</label><input type="date" id="s-date">
+    <label>Instrument category</label><select id="s-cat" onchange="updRate()"></select>
+    <label>Premise</label>
+    <select id="s-prem" onchange="updCalc()">
+      <option>Trader's premise (+50% additional)</option>
+      <option>Officer's premise</option>
+      <option>Camp</option>
+    </select>
+    <div class="row">
+      <div><label>Fee / instrument ₹</label><input type="number" id="s-rate" inputmode="numeric" placeholder="0" oninput="updCalc()"></div>
+      <div><label>Quantity</label><input type="number" id="s-qty" inputmode="numeric" placeholder="1" oninput="updCalc()"></div>
+    </div>
+    <div id="s-calc" style="margin-top:10px;padding:10px 12px;background:#EFF3EE;border:1px solid var(--rule);border-radius:8px;font-size:14px;font-variant-numeric:tabular-nums"></div>
+    <label>Establishment / remarks</label><input id="s-rem" placeholder="optional">
+    <button class="btn" onclick="saveStamp()">Record stamping</button>
+    <div id="s-today" class="hint" style="font-weight:700"></div>
+    <p class="hint">Fee fills automatically from the Maharashtra fee chart — you can edit it if rates change. Copy the day's Verification + Additional totals into the Entry page for that establishment.</p>
+  </div>
+</section>
+
+<!-- RECORDS -->
+<section class="view" id="v-rec">
+  <div class="card">
+    <h2>Records</h2>
+    <label>Month</label><input type="month" id="r-month" onchange="renderRecords()">
+    <div id="r-list"></div>
+  </div>
+</section>
+
+<!-- SUMMARY -->
+<section class="view" id="v-sum">
+  <div class="card noprint">
+    <h2>Monthly Report</h2>
+    <label>Report month</label><input type="month" id="m-month" onchange="renderSummary()">
+    <div class="kpis" id="kpiwrap" style="margin-top:12px"></div>
+  </div>
+  <div class="card noprint">
+    <h2>Manual figures</h2>
+    <p class="hint">Items that don't come from daily logs — court cases, challans, campaigns, last-year comparison. Mostly zero; fill only what applies, then Save.</p>
+    <details><summary>Court cases &amp; pendency (I-1 / I-3)</summary><div id="f-court"></div></details>
+    <details><summary>Challans, campaigns, pendency detail (I-5)</summary><div id="f-i5"></div></details>
+    <details><summary>Camps, villages, quality cases, target</summary><div id="f-misc"></div></details>
+    <details><summary>Last year figures (I-1 comparison)</summary><div id="f-ly"></div></details>
+    <button class="btn" onclick="saveManual()">Save figures</button>
+  </div>
+  <button class="btn noprint" onclick="genReport()">Generate report I-1 to I-5</button>
+  <div id="rpt"></div>
+  <button class="btn ghost noprint" id="printbtn" style="display:none" onclick="window.print()">Print / Save as PDF</button>
+</section>
+
+<!-- EXPORT -->
+<section class="view" id="v-exp">
+  <div class="card">
+    <h2>Month-end Export</h2>
+    <label>Month to export</label><input type="month" id="x-month">
+    <button class="btn" onclick="exportCSV('daily')">Download DAILY LOG csv</button>
+    <button class="btn" onclick="exportCSV('stamp')">Download STAMPING LOG csv</button>
+    <p class="hint">Columns match the Excel workbook exactly — open the CSV, copy the rows, and paste into the DAILY LOG / STAMPING LOG sheets. The I-1 to I-5 report fills itself.</p>
+  </div>
+  <div class="card">
+    <h2>Backup &amp; Restore</h2>
+    <button class="btn ghost" onclick="backup()">Download full backup (.json)</button>
+    <label style="margin-top:14px">Restore from backup</label>
+    <input type="file" id="restoreFile" accept=".json" onchange="restore(this)">
+    <p class="hint">Data lives in this browser only. Take a backup at least monthly, and before clearing browser data or changing phones.</p>
+  </div>
+  <div class="card">
+    <button class="btn red" onclick="wipe()">Erase all data</button>
+  </div>
+</section>
+
+</main>
+
+<nav class="tabs">
+  <button class="on" data-v="entry"><span class="ic">✎</span>Entry</button>
+  <button data-v="stamp"><span class="ic">◉</span>Stamping</button>
+  <button data-v="rec"><span class="ic">☰</span>Records</button>
+  <button data-v="sum"><span class="ic">∑</span>Report</button>
+  <button data-v="exp"><span class="ic">⇩</span>Export</button>
+</nav>
+
+<script>
+const TRADES=["Dispensing Pumps","Tank Lories","Weigh Bridges","Kerosene Dealers","Lubricants","L.P.Gas","F.P.Shops","FCI/CWC/SWC/Warehouses/Cold Storage","Crushers/Stone Chips","Banks","Co-Operative Stores","Railways/Airlines/Postal Services","Sugar & Khandsari Mills","Cotton & Ginning Mills","Rice Mills","Oil Mills","Steel Traders","Bullion,Precious Stones including Pawnbrokers","Fertilizers","Pesticides","Cement","Hardware Items","Electrical Items","Tobaco And Cigarette Dealers","Timber,Fire Wood & Coal","Edible Oils,Oil Seeds","Sprituous liquors including Beer","Milk And other Dairy Products","Vegetables and Fruits, Fish ,Poultry And Meat","Textiles and Readymade Garments","Regulated Markets, Mandies & Weekly Bazars","Auto /Taxi Fare Meters","Note Books/Stationary","Roller Floor Mills","Sweet Shops","Ice Creams,Cold-drinks","Other Wholesale Dealers","Other Retail Dealers","Mineral Waters & Pkd Drinking Water","Imported Packages","Others"];
+const PAYERS=["Mfg. of W & M","Dealers of W&M","Repairer's of W&M","Traders","Industries","Hawkers","Govt. & Semi Govt.","Co-op Societies","Railway Stations","Post Office","Petrol Pump","Flow Meters","Vehicle Tank","Storage Tank","Taxi Meter","Auto Rikshaw Meters","C.N.G.","L.P.G.","Others"];
+const CASES=["None","W&M - Short/Excess Delivery","W&M - Other Provisions","PCR - Sale at Excess Price (33/51)","PCR - Other Provisions (39/63)"];
+const STAMPG={
+"Bullion Weights":["500 g & below","500 g to 1 kg","10 kg","Carat Weight"],
+"Cylindrical / Knob Type Weights":["500 g & below","1 kg","2 kg","5 kg & 10 kg"],
+"Sheet Metal Weights":["500 g & below","1 kg","2 kg","5 kg"],
+"Iron Weights (Hexagonal/Knob/Parallelepiped)":["500 g & below","1 kg","2 kg","5 kg & 20 kg","50 kg"],
+"Beam Scales Class A & B":["500 g & below","1 kg to 5 kg","10 kg to 50 kg","100 kg","200 kg"],
+"Beam Scales Class C & D":["500 g & below","1 kg to 5 kg","10 kg to 50 kg","100 kg to 200 kg","300 kg & above"],
+"NAWM (Mechanical) Class III & IIII":["upto 1 kg","1 kg to 15 kg","15 kg to 25 kg","25 kg to 200 kg","200 kg to 300 kg","300 kg to 1500 kg","1500 kg to 3 t","3 t to 5 t","5 t to 10 t","10 t to 150 t","150 t to 300 t","300 t to 400 t"],
+"NAWM (Electronic) Class III & IIII":["upto 20 kg","20 kg to 300 kg","300 kg to 1500 kg","1500 kg to 3 t","3 t to 10 t","10 t to 150 t","150 t to 300 t","300 t to 400 t"],
+"NAWM (Electronic & Mechanical) Class I & II":["upto 10 kg","10 kg to 50 kg","50 kg to 1 t","1 t to 10 t","10 t to 50 t","50 t & above"],
+"Automatic Weighing Machines":["upto 10 kg","10 kg to 50 kg","50 kg to 1 t","1 t to 10 t","10 t to 50 t","50 t to 100 t","100 t & above"],
+"Volumetric Measures (other than flow meters & disp. pumps)":["upto 20 l","above 20 l to 50 l","above 50 l to 100 l","above 100 l"],
+"Volumetric Measures - Flow Meters (by flow rate)":["upto 100 l/min","above 100 l/min to 500 l/min","above 500 l/min"],
+"Dispensing Pumps":["No. of dispensing units","Totalising counter"],
+"Storage Tank":["Storage Tank"],"Vehicle Tank":["Vehicle Tank"],
+"C.N.G. Pumps":["C.N.G. Pumps"],"L.P.G. Pumps":["L.P.G. Pumps"],
+"Length Measures":["Length Measures"],"Capacity Measures":["Capacity Measures"],
+"Peg Measures":["Peg Measures"],
+"Taxi / Auto Fare Meters":["Taxi Meter","Auto Rickshaw Meter"],
+"Others":["Others"]};
+
+const $=id=>document.getElementById(id);
+const load=k=>JSON.parse(localStorage.getItem(k)||"[]");
+const save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+const today=()=>new Date().toISOString().slice(0,10);
+const thisMonth=()=>today().slice(0,7);
+const rupee=n=>"₹"+(+n||0).toLocaleString("en-IN");
+const ddmm=iso=>iso.split("-").reverse().join("-");
+
+// init selects
+$("e-trade").innerHTML=TRADES.map(t=>`<option>${t}</option>`).join("");
+$("e-payer").innerHTML=PAYERS.map(t=>`<option>${t}</option>`).join("");
+$("e-case").innerHTML=CASES.map(t=>`<option>${t}</option>`).join("");
+$("s-cat").innerHTML=Object.entries(STAMPG).map(([g,ds])=>`<optgroup label="${g}">`+ds.map(d=>`<option value="${g} | ${d}">${d}</option>`).join("")+"</optgroup>").join("");
+["e-date","s-date"].forEach(i=>$(i).value=today());
+["r-month","m-month","x-month"].forEach(i=>$(i).value=thisMonth());
+updRate(); updToday();
+
+// toggles & tabs
+document.querySelectorAll(".toggle").forEach(t=>t.addEventListener("click",e=>{
+  if(e.target.tagName!=="BUTTON")return;
+  t.querySelectorAll("button").forEach(b=>b.classList.remove("on"));
+  e.target.classList.add("on");
+}));
+$("s-date").addEventListener("change",updToday);
+$("e-case").addEventListener("change",()=>$("e-caseblock").style.display=$("e-case").value==="None"?"none":"block");
+document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll(".tabs button").forEach(x=>x.classList.remove("on"));
+  document.querySelectorAll(".view").forEach(x=>x.classList.remove("on"));
+  b.classList.add("on"); $("v-"+b.dataset.v).classList.add("on");
+  if(b.dataset.v==="rec")renderRecords();
+  if(b.dataset.v==="sum")renderSummary();
+  window.scrollTo(0,0);
+}));
+const tog=id=>document.querySelector(`#${id} button.on`).dataset.v;
+
+// Maharashtra State Legal Metrology fee chart (Rs per instrument) - editable per entry
+const FEEV={
+"Bullion Weights":[30,40,60,30],
+"Cylindrical / Knob Type Weights":[10,20,30,40],
+"Sheet Metal Weights":[10,20,30,40],
+"Iron Weights (Hexagonal/Knob/Parallelepiped)":[10,20,30,40,50],
+"Beam Scales Class A & B":[120,200,300,600,800],
+"Beam Scales Class C & D":[20,30,40,200,400],
+"NAWM (Mechanical) Class III & IIII":[30,60,120,200,400,600,800,1000,2000,4000,5000,5000],
+"NAWM (Electronic) Class III & IIII":[200,400,600,1000,2000,4000,5000,5000],
+"NAWM (Electronic & Mechanical) Class I & II":[400,500,1000,2000,4000,5000],
+"Automatic Weighing Machines":[400,500,1000,2000,4000,5000,5000],
+"Volumetric Measures (other than flow meters & disp. pumps)":[400,500,1000,1000],
+"Volumetric Measures - Flow Meters (by flow rate)":[4000,5000,5000],
+"Dispensing Pumps":[2000,1000],
+"Storage Tank":[0],"Vehicle Tank":[0],
+"C.N.G. Pumps":[2000],"L.P.G. Pumps":[2000],
+"Length Measures":[20],"Capacity Measures":[20],"Peg Measures":[100],
+"Taxi / Auto Fare Meters":[0,0],"Others":[0]};
+const FEES={};
+Object.entries(STAMPG).forEach(([g,ds])=>ds.forEach((d,i)=>FEES[g+" | "+d]=(FEEV[g]||[])[i]||0));
+function updRate(){ $("s-rate").value=FEES[$("s-cat").value]||""; updCalc(); }
+function calcParts(){
+  const rate=+$("s-rate").value||0, qty=+$("s-qty").value||0;
+  const base=rate*qty;
+  const add=$("s-prem").value.startsWith("Trader")?Math.round(base*0.5):0;
+  return {base,add,fee:base+add};
+}
+function updCalc(){
+  const c=calcParts();
+  $("s-calc").innerHTML=`Verification ₹${c.base.toLocaleString("en-IN")} &nbsp;+&nbsp; Additional ₹${c.add.toLocaleString("en-IN")} &nbsp;=&nbsp; <b>₹${c.fee.toLocaleString("en-IN")}</b>`;
+}
+function updToday(){
+  const d=$("s-date").value;
+  const t=load("lm_stampings").filter(x=>x.date===d).reduce((a,x)=>({b:a.b+(+x.base||0),ad:a.ad+(+x.add||0),f:a.f+(+x.fee||0)}),{b:0,ad:0,f:0});
+  $("s-today").innerHTML=t.f?`This date so far → Verification ₹${t.b.toLocaleString("en-IN")} · Additional ₹${t.ad.toLocaleString("en-IN")} · Total ₹${t.f.toLocaleString("en-IN")}`:"";
+}
+
+function showStamp(txt){
+  $("stampTxt").innerHTML=txt;
+  const s=$("stamp"); s.classList.remove("go"); void s.offsetWidth; s.classList.add("go");
+  setTimeout(()=>s.classList.remove("go"),900);
+}
+
+function saveEntry(){
+  if(!$("e-name").value.trim()){$("e-name").focus();return}
+  const list=load("lm_entries");
+  list.push({id:Date.now(),date:$("e-date").value,name:$("e-name").value.trim(),trade:$("e-trade").value,
+    payer:$("e-payer").value,insp:+tog("e-insp"),vfee:+$("e-vfee").value||0,afee:+$("e-afee").value||0,ofee:+$("e-ofee").value||0,
+    cs:$("e-case").value,comp:$("e-case").value==="None"?"No":tog("e-comp"),
+    cfee:$("e-case").value==="None"?0:(+$("e-cfee").value||0),rem:$("e-rem").value.trim()});
+  save("lm_entries",list);
+  ["e-name","e-vfee","e-afee","e-ofee","e-cfee","e-rem"].forEach(i=>$(i).value="");
+  $("e-case").value="None";$("e-caseblock").style.display="none";
+  showStamp("ENTRY<br>RECORDED");
+}
+function saveStamp(){
+  const q=+$("s-qty").value||0; if(q<1){$("s-qty").focus();return}
+  const c=calcParts();
+  const list=load("lm_stampings");
+  list.push({id:Date.now(),date:$("s-date").value,cat:$("s-cat").value,qty:q,
+    prem:$("s-prem").value,rate:+$("s-rate").value||0,base:c.base,add:c.add,fee:c.fee,
+    rem:$("s-rem").value.trim()});
+  save("lm_stampings",list);
+  $("s-qty").value="";
+  showStamp("STAMPED<br>₹"+c.fee.toLocaleString("en-IN"));
+  updCalc(); updToday();
+}
+
+function renderRecords(){
+  const m=$("r-month").value;
+  const e=load("lm_entries").filter(x=>x.date.startsWith(m)).sort((a,b)=>b.date.localeCompare(a.date));
+  const s=load("lm_stampings").filter(x=>x.date.startsWith(m)).sort((a,b)=>b.date.localeCompare(a.date));
+  let h="";
+  if(!e.length&&!s.length)h='<div class="empty">No records this month yet. Entries you save will appear here.</div>';
+  if(e.length)h+="<h2 style='margin-top:14px'>Inspections / Verifications</h2>"+e.map(x=>`<div class="rec"><div><b>${x.name}</b>${x.cs!=="None"?'<span class="tag">CASE</span>':''}<div class="m">${ddmm(x.date)} · ${x.trade} · ${x.payer}${x.rem?' · '+x.rem:''}</div></div><div style="text-align:right"><div class="amt">${rupee(x.vfee+x.afee)}</div><button class="del" onclick="delRec('lm_entries',${x.id})">✕</button></div></div>`).join("");
+  if(s.length)h+="<h2 style='margin-top:18px'>Stampings</h2>"+s.map(x=>`<div class="rec"><div><b>${x.cat.split(" | ")[1]||x.cat}</b><div class="m">${ddmm(x.date)} · ${x.cat.split(" | ")[0]}${x.prem?' · '+x.prem.split(" (")[0]:''}${x.rem?' · '+x.rem:''}</div></div><div style="text-align:right"><div class="amt">×${x.qty}${x.fee?' · ₹'+(+x.fee).toLocaleString("en-IN"):''}</div><button class="del" onclick="delRec('lm_stampings',${x.id})">✕</button></div></div>`).join("");
+  $("r-list").innerHTML=h;
+}
+function delRec(k,id){
+  if(!confirm("Delete this record?"))return;
+  save(k,load(k).filter(x=>x.id!==id)); renderRecords();
+}
+
+function ranges(m){ // m = "2026-06"
+  const [y,mo]=m.split("-").map(Number);
+  const fy=(mo>=4?y:y-1)+"-04";
+  return {inM:d=>d.startsWith(m), prog:d=>d.slice(0,7)>=fy && d.slice(0,7)<=m};
+}
+const CLS=[["wm","Purely W&M"],["p1","PCR 33/51"],["p2","PCR 39/63"]];
+const COURTF=[["ps_c","Pending at start - in Court",1],["ps_i","Pending at start - with Inspector",1],
+["conv","Decided by conviction",2],["fine","Fine imposed Rs.",2],["acq","Decided by acquittal",2],
+["sent","Sent to court",2],["pe_c","Pending at end - in Court",1],["pe_i","Pending at end - with Inspector",1],
+["m6","Pending >6 months with Inspector",1]];
+const LYF=[["vfee","Verification & stamping fees Rs."],["afee","Additional fees Rs."],["ofee","Other fees Rs."],["cb_wm","Cases booked - W&M"],
+["cb_pcr","Cases booked - PCR"],["cc_wm","Compounded - W&M"],["cc_pcr","Compounded - PCR"],
+["cf_wm","Comp. fees Rs. - W&M"],["cf_pcr","Comp. fees Rs. - PCR"],["conv","Convicted (total)"],
+["fine","Fine Rs. (total)"],["acq","Acquitted (total)"],["pi_wm","Pending with Inspector - W&M"],
+["pi_pcr","Pending with Inspector - PCR"],["pc_wm","Pending in Court - W&M"],["pc_pcr","Pending in Court - PCR"],
+["insp","Inspections"]];
+const PD_PERIODS=["Upto 1 month/year","More than 1 to 2","More than 2 to 3","More than 3 to 6","More than 6"];
+const fyOf=m=>{const[y,mo]=m.split("-").map(Number);return mo>=4?y:y-1};
+const num=x=>+x||0;
+function getManual(m){
+  const d=JSON.parse(localStorage.getItem("lm_manual_"+m)||"null")||{};
+  d.court=d.court||{}; ["wm","p1","p2"].forEach(c=>d.court[c]=d.court[c]||{});
+  d.ch=d.ch||[]; while(d.ch.length<10)d.ch.push({no:"",date:"",amt:"",type:"",bank:""});
+  d.cp=d.cp||[]; while(d.cp.length<3)d.cp.push({name:"",dur:"",guide:"",insp:"",cases:""});
+  d.pd=d.pd||[]; while(d.pd.length<5)d.pd.push({a:"",b:"",c:"",d:""});
+  d.misc=d.misc||{};
+  return d;
+}
+const getLY=m=>JSON.parse(localStorage.getItem("lm_ly_"+fyOf(m))||"{}");
+function renderSummary(){
+  const m=$("m-month").value,R=ranges(m),E=load("lm_entries"),S=load("lm_stampings");
+  const f=(p,fn)=>E.filter(x=>p(x.date)).reduce((a,x)=>a+fn(x),0);
+  const g=(p,fn)=>S.filter(x=>p(x.date)).reduce((a,x)=>a+fn(x),0);
+  const kpi=(l,a,b)=>`<div class="kpi"><div class="v">${a}</div><div class="l">${l}<br>prog: ${b}</div></div>`;
+  $("kpiwrap").innerHTML=
+    kpi("Inspections",f(R.inM,x=>x.insp),f(R.prog,x=>x.insp))+
+    kpi("Verification fees",rupee(f(R.inM,x=>x.vfee)),rupee(f(R.prog,x=>x.vfee)))+
+    kpi("Additional fees",rupee(f(R.inM,x=>x.afee)),rupee(f(R.prog,x=>x.afee)))+
+    kpi("Cases booked",f(R.inM,x=>x.cs!=="None"?1:0),f(R.prog,x=>x.cs!=="None"?1:0))+
+    kpi("Compounded",f(R.inM,x=>x.comp==="Yes"?1:0),f(R.prog,x=>x.comp==="Yes"?1:0))+
+    kpi("Other fees",rupee(f(R.inM,x=>num(x.ofee))),rupee(f(R.prog,x=>num(x.ofee))))+
+    kpi("Compounding fees",rupee(f(R.inM,x=>x.cfee)),rupee(f(R.prog,x=>x.cfee)))+
+    kpi("Stamping fees (calc)",rupee(g(R.inM,x=>num(x.fee))),rupee(g(R.prog,x=>num(x.fee))));
+  renderForms(m);
+  $("rpt").innerHTML=""; $("printbtn").style.display="none"; document.body.classList.remove("prnt");
+}
+function renderForms(m){
+  const M=getManual(m),L=getLY(m);
+  const inp=(id,v,w)=>`<input class="mi" type="number" id="${id}" value="${v??""}" placeholder="0" style="${w?"min-width:"+w+"px;":""}">`;
+  const tin=(id,v)=>`<input class="mi" type="text" id="${id}" value="${(v??"").toString().replace(/"/g,"&quot;")}" style="min-width:90px">`;
+  let h='<div class="tw"><table class="rtab"><tr><th>Particulars</th>'+CLS.map(c=>`<th>${c[1]}</th>`).join("")+"</tr>";
+  COURTF.forEach(([k,lab,n])=>{
+    h+=`<tr><td>${lab}${n===2?" <small>(M / Prog)</small>":""}</td>`;
+    CLS.forEach(([c])=>{
+      h+= n===2 ? `<td>${inp(`c_${c}_${k}_m`,M.court[c][k+"_m"],58)} ${inp(`c_${c}_${k}_p`,M.court[c][k+"_p"],58)}</td>`
+                : `<td>${inp(`c_${c}_${k}`,M.court[c][k],70)}</td>`;
+    });
+    h+="</tr>";
+  });
+  $("f-court").innerHTML=h+"</table></div><p class='hint'>M = in month, Prog = financial-year total.</p>";
+
+  h='<p class="hint" style="margin-top:10px"><b>Challans (receipts credited to Government)</b></p><div class="tw"><table class="rtab"><tr><th>#</th><th>Challan No.</th><th>Date</th><th>Amount Rs.</th><th>Veri./Comp.</th><th>Bank/Treasury</th></tr>';
+  M.ch.forEach((c,i)=>h+=`<tr><td>${i+1}</td><td>${tin("ch_no_"+i,c.no)}</td><td>${tin("ch_dt_"+i,c.date)}</td><td>${inp("ch_amt_"+i,c.amt,70)}</td><td>${tin("ch_ty_"+i,c.type)}</td><td>${tin("ch_bk_"+i,c.bank)}</td></tr>`);
+  h+='</table></div><p class="hint"><b>Campaigns in month</b></p><div class="tw"><table class="rtab"><tr><th>#</th><th>Name</th><th>Duration</th><th>Under guidance</th><th>Inspections</th><th>Cases</th></tr>';
+  M.cp.forEach((c,i)=>h+=`<tr><td>${i+1}</td><td>${tin("cp_nm_"+i,c.name)}</td><td>${tin("cp_du_"+i,c.dur)}</td><td>${tin("cp_gd_"+i,c.guide)}</td><td>${inp("cp_in_"+i,c.insp,58)}</td><td>${inp("cp_cs_"+i,c.cases,58)}</td></tr>`);
+  h+='</table></div><p class="hint"><b>Pendency of cases in detail</b></p><div class="tw"><table class="rtab"><tr><th>Period</th><th>Insp. W&M</th><th>Insp. PCR</th><th>Court W&M</th><th>Court PCR</th></tr>';
+  M.pd.forEach((r,i)=>h+=`<tr><td>${PD_PERIODS[i]}</td><td>${inp("pd_a_"+i,r.a,58)}</td><td>${inp("pd_b_"+i,r.b,58)}</td><td>${inp("pd_c_"+i,r.c,58)}</td><td>${inp("pd_d_"+i,r.d,58)}</td></tr>`);
+  $("f-i5").innerHTML=h+"</table></div>";
+
+  const ms=M.misc;
+  $("f-misc").innerHTML=`<div class="tw"><table class="rtab">
+  <tr><td>No. of camps (M / Prog)</td><td>${inp("ms_cm",ms.cm,70)} ${inp("ms_cp",ms.cp,70)}</td></tr>
+  <tr><td>Villages covered (M / Prog)</td><td>${inp("ms_vm",ms.vm,70)} ${inp("ms_vp",ms.vp,70)}</td></tr>
+  <tr><td>Quality cases (M / Prog)</td><td>${inp("ms_qm",ms.qm,70)} ${inp("ms_qp",ms.qp,70)}</td></tr>
+  <tr><td>Annual verification fee target Rs.</td><td>${inp("ms_tg",localStorage.getItem("lm_target"),110)}</td></tr>
+  </table></div>`;
+
+  $("f-ly").innerHTML='<p class="hint">Progressive figures up to the same month <b>last year</b> (for the I-1 comparison column). Saved once per financial year.</p><div class="tw"><table class="rtab">'+
+    LYF.map(([k,lab])=>`<tr><td>${lab}</td><td>${inp("ly_"+k,L[k],90)}</td></tr>`).join("")+"</table></div>";
+}
+function saveManual(){
+  const m=$("m-month").value,M=getManual(m);
+  CLS.forEach(([c])=>COURTF.forEach(([k,_,n])=>{
+    if(n===2){M.court[c][k+"_m"]=num($(`c_${c}_${k}_m`).value);M.court[c][k+"_p"]=num($(`c_${c}_${k}_p`).value);}
+    else M.court[c][k]=num($(`c_${c}_${k}`).value);
+  }));
+  M.ch=M.ch.map((_,i)=>({no:$("ch_no_"+i).value,date:$("ch_dt_"+i).value,amt:$("ch_amt_"+i).value,type:$("ch_ty_"+i).value,bank:$("ch_bk_"+i).value}));
+  M.cp=M.cp.map((_,i)=>({name:$("cp_nm_"+i).value,dur:$("cp_du_"+i).value,guide:$("cp_gd_"+i).value,insp:$("cp_in_"+i).value,cases:$("cp_cs_"+i).value}));
+  M.pd=M.pd.map((_,i)=>({a:$("pd_a_"+i).value,b:$("pd_b_"+i).value,c:$("pd_c_"+i).value,d:$("pd_d_"+i).value}));
+  M.misc={cm:num($("ms_cm").value),cp:num($("ms_cp").value),vm:num($("ms_vm").value),vp:num($("ms_vp").value),qm:num($("ms_qm").value),qp:num($("ms_qp").value)};
+  localStorage.setItem("lm_target",num($("ms_tg").value));
+  localStorage.setItem("lm_manual_"+m,JSON.stringify(M));
+  const L={}; LYF.forEach(([k])=>L[k]=num($("ly_"+k).value));
+  localStorage.setItem("lm_ly_"+fyOf(m),JSON.stringify(L));
+  showStamp("FIGURES<br>SAVED");
+}
+function genReport(){
+  const m=$("m-month").value,R=ranges(m),E=load("lm_entries"),S=load("lm_stampings");
+  const M=getManual(m),L=getLY(m),TGT=num(localStorage.getItem("lm_target"));
+  const sE=(p,fn)=>E.filter(x=>p(x.date)).reduce((a,x)=>a+fn(x),0);
+  const sS=(p,fn)=>S.filter(x=>p(x.date)).reduce((a,x)=>a+fn(x),0);
+  const inr=n=>num(n).toLocaleString("en-IN");
+  const mon=new Date(m+"-01T00:00").toLocaleString("en-IN",{month:"long",year:"numeric"});
+  const fy=fyOf(m);
+  const head=(t)=>`<div class="rh">${t}</div><div class="rsub">Division- Mahad &nbsp;&nbsp; District- Raigad - 2 &nbsp;&nbsp; Month- ${mon} &nbsp;&nbsp; (Progressive: Apr ${fy} onwards)</div>`;
+  const sig='<div class="sig">Inspector of Legal Metrology,<br>Mahad Division</div>';
+  const C=M.court, cw=C.wm, c1=C.p1, c2=C.p2;
+  const pcr=k=>num(c1[k])+num(c2[k]), all3=k=>num(cw[k])+pcr(k);
+
+  // ---- I-1
+  const vP=sE(R.prog,x=>x.vfee), aP=sE(R.prog,x=>x.afee), oP=sE(R.prog,x=>num(x.ofee));
+  const cbW=sE(R.prog,x=>x.cs.startsWith("W&M")?1:0), cbP=sE(R.prog,x=>x.cs.startsWith("PCR")?1:0);
+  const ccW=sE(R.prog,x=>x.cs.startsWith("W&M")&&x.comp==="Yes"?1:0), ccP=sE(R.prog,x=>x.cs.startsWith("PCR")&&x.comp==="Yes"?1:0);
+  const cfW=sE(R.prog,x=>x.cs.startsWith("W&M")?x.cfee:0), cfP=sE(R.prog,x=>x.cs.startsWith("PCR")?x.cfee:0);
+  const inspP=sE(R.prog,x=>x.insp);
+  const piW=num(cw.pe_i),piP=pcr("pe_i"),pcW=num(cw.pe_c),pcP=pcr("pe_c");
+  const i1rows=[
+   ["1","A) Verification & Stamping Fees Rs.",L.vfee,vP,1],["","B) Additional Fees Rs.",L.afee,aP,1],
+   ["","C) Other Fees Rs.",L.ofee,oP,1],
+   ["","Total (A+B+C)",num(L.vfee)+num(L.afee)+num(L.ofee),vP+aP+oP,1,1],
+   ["2","Cases Booked - W&M",L.cb_wm,cbW],["","P.C.R.",L.cb_pcr,cbP],["","Total",num(L.cb_wm)+num(L.cb_pcr),cbW+cbP,0,1],
+   ["3","Cases Compounded - W&M",L.cc_wm,ccW],["","P.C.R.",L.cc_pcr,ccP],["","Total",num(L.cc_wm)+num(L.cc_pcr),ccW+ccP,0,1],
+   ["4","Comp. Fees Collected Rs. - W&M",L.cf_wm,cfW,1],["","P.C.R.",L.cf_pcr,cfP,1],["","Total",num(L.cf_wm)+num(L.cf_pcr),cfW+cfP,1,1],
+   ["5","Cases Convicted in Court",L.conv,all3("conv_p")],
+   ["6","Fine Imposed in Court Rs.",L.fine,all3("fine_p"),1],
+   ["7","Cases Acquitted in Court",L.acq,all3("acq_p")],
+   ["8","Pending - with Inspector: W&M",L.pi_wm,piW],["","with Inspector: P.C.R.",L.pi_pcr,piP],
+   ["","in Court: W&M",L.pc_wm,pcW],["","in Court: P.C.R.",L.pc_pcr,pcP],
+   ["","Total Pendency",num(L.pi_wm)+num(L.pi_pcr)+num(L.pc_wm)+num(L.pc_pcr),piW+piP+pcW+pcP,0,1],
+   ["9","Inspections",L.insp,inspP,0,1]];
+  let h='<div class="rsec">'+head("( I-1 ) Monthly Comparative Statement")+
+   '<div class="tw"><table class="rtab"><tr><th>Sr.</th><th>Description</th><th>Last Year</th><th>Current Year</th><th>Difference</th></tr>'+
+   i1rows.map(([sr,d,ly,cur,money,bold])=>{const l=num(ly),c=num(cur),f=money?inr:String;
+     return `<tr${bold?' style="font-weight:700;background:#F0F3EE"':''}><td>${sr}</td><td>${d}</td><td class="n">${f(l)}</td><td class="n">${f(c)}</td><td class="n">${f(c-l)}</td></tr>`}).join("")+
+   "</table></div>"+sig+"</div>";
+
+  // ---- I-2
+  const cnt=(p,cond)=>E.filter(x=>p(x.date)&&cond(x)).length;
+  let tot=new Array(16).fill(0);
+  let rows=TRADES.map((t,i)=>{
+    const c=[sE(R.inM,x=>x.trade===t?x.insp:0),sE(R.prog,x=>x.trade===t?x.insp:0),
+      cnt(R.inM,x=>x.trade===t&&x.cs.startsWith("W&M - Short")),cnt(R.prog,x=>x.trade===t&&x.cs.startsWith("W&M - Short")),
+      cnt(R.inM,x=>x.trade===t&&x.cs.startsWith("W&M - Other")),cnt(R.prog,x=>x.trade===t&&x.cs.startsWith("W&M - Other")),
+      cnt(R.inM,x=>x.trade===t&&x.cs.startsWith("PCR - Sale")),cnt(R.prog,x=>x.trade===t&&x.cs.startsWith("PCR - Sale")),
+      cnt(R.inM,x=>x.trade===t&&x.cs.startsWith("PCR - Other")),cnt(R.prog,x=>x.trade===t&&x.cs.startsWith("PCR - Other")),
+      0,0,
+      cnt(R.inM,x=>x.trade===t&&x.comp==="Yes"),cnt(R.prog,x=>x.trade===t&&x.comp==="Yes"),
+      sE(R.inM,x=>x.trade===t?x.cfee:0),sE(R.prog,x=>x.trade===t?x.cfee:0)];
+    c[10]=c[2]+c[4]+c[6]+c[8]; c[11]=c[3]+c[5]+c[7]+c[9];
+    c.forEach((v,j)=>tot[j]+=v);
+    return `<tr><td>${i+1}</td><td>${t}</td>${c.map((v,j)=>`<td class="n">${j>=14?inr(v):v}</td>`).join("")}</tr>`;
+  }).join("");
+  h+='<div class="rsec">'+head("( I-2 ) Enforcement Statistics")+
+   '<div class="tw"><table class="rtab"><tr><th rowspan="2">Sr.</th><th rowspan="2">Trade</th><th colspan="2">Inspections</th><th colspan="2">W&M Short/Excess</th><th colspan="2">W&M Other</th><th colspan="2">PCR Excess Price</th><th colspan="2">PCR Other</th><th colspan="2">Cases Total</th><th colspan="2">Compounded</th><th colspan="2">Comp. Fees Rs.</th></tr>'+
+   '<tr>'+'<th>M</th><th>Pr</th>'.repeat(8)+'</tr>'+rows+
+   `<tr style="font-weight:700;background:#F0F3EE"><td></td><td>Total (1 to 41)</td>${tot.map((v,j)=>`<td class="n">${j>=14?inr(v):v}</td>`).join("")}</tr></table></div>`+
+   `<p style="font-size:13px;margin-top:8px"><b>Verification Fees Collected:</b> In Month Rs. ${inr(sE(R.inM,x=>x.vfee))} &nbsp;·&nbsp; Progressive Rs. ${inr(vP)}</p>`+sig+"</div>";
+
+  // ---- I-3
+  const aM=sE(R.inM,x=>x.afee), oM=sE(R.inM,x=>num(x.ofee));
+  let ftot=[0,0,0,0];
+  rows=PAYERS.map((p,i)=>{
+    const c=[sE(R.inM,x=>x.payer===p?1:0),sE(R.prog,x=>x.payer===p?1:0),sE(R.inM,x=>x.payer===p?x.vfee:0),sE(R.prog,x=>x.payer===p?x.vfee:0)];
+    c.forEach((v,j)=>ftot[j]+=v);
+    return `<tr><td>${i+3}</td><td>${p}</td><td class="n">${c[0]}</td><td class="n">${c[1]}</td><td class="n">${inr(c[2])}</td><td class="n">${inr(c[3])}</td></tr>`;
+  }).join("");
+  const ms=M.misc;
+  h+='<div class="rsec">'+head("( I-3 ) Monthly Report")+'<p style="font-size:13px"><b>Name:</b> S. V. Sapkal</p>'+
+   '<div class="tw"><table class="rtab"><tr><th>Sr.</th><th>Trade / Particulars</th><th>Covered M</th><th>Covered Prog</th><th>Collected M Rs.</th><th>Collected Prog Rs.</th></tr>'+
+   `<tr><td>1</td><td>No. of Camps</td><td class="n">${num(ms.cm)}</td><td class="n">${num(ms.cp)}</td><td></td><td></td></tr>`+
+   `<tr><td>2</td><td>Villages Covered</td><td class="n">${num(ms.vm)}</td><td class="n">${num(ms.vp)}</td><td></td><td></td></tr>`+rows+
+   `<tr style="font-weight:700;background:#F0F3EE"><td>22</td><td>Total (3 to 21)</td><td class="n">${ftot[0]}</td><td class="n">${ftot[1]}</td><td class="n">${inr(ftot[2])}</td><td class="n">${inr(ftot[3])}</td></tr>`+
+   `<tr><td>23</td><td>Additional Fees Rs.</td><td></td><td></td><td class="n">${inr(aM)}</td><td class="n">${inr(aP)}</td></tr>`+
+   `<tr style="font-weight:700"><td>24</td><td>G. Total (22+23) Rs. &nbsp; <small>Target Rs. ${inr(TGT)}</small></td><td></td><td></td><td class="n">${inr(ftot[2]+aM)}</td><td class="n">${inr(ftot[3]+aP)}</td></tr>`+
+   `<tr><td>25</td><td>Other Fees Rs. (license / regn. / duplicates etc.)</td><td></td><td></td><td class="n">${inr(oM)}</td><td class="n">${inr(oP)}</td></tr>`+
+   `<tr style="font-weight:700;background:#F0F3EE"><td></td><td>Grand Total (24+25) Rs.</td><td></td><td></td><td class="n">${inr(ftot[2]+aM+oM)}</td><td class="n">${inr(ftot[3]+aP+oP)}</td></tr></table></div>`;
+  const bk=(pref,p)=>cnt(p,x=>x.cs.startsWith(pref));
+  const cp_=(pref,p)=>cnt(p,x=>x.cs.startsWith(pref)&&x.comp==="Yes");
+  const cf_=(pref,p)=>sE(p,x=>x.cs.startsWith(pref)?x.cfee:0);
+  const caseRows=[
+   ["A) Pending at start - in Court",num(cw.ps_c),num(c1.ps_c),num(c2.ps_c)],
+   ["&nbsp;&nbsp;&nbsp;&nbsp;Pending at start - with Inspector",num(cw.ps_i),num(c1.ps_i),num(c2.ps_i)],
+   ["B) Cases Booked - in Month",bk("W&M",R.inM),bk("PCR - Sale",R.inM),bk("PCR - Other",R.inM)],
+   ["&nbsp;&nbsp;&nbsp;&nbsp;Cases Booked - Progressive",bk("W&M",R.prog),bk("PCR - Sale",R.prog),bk("PCR - Other",R.prog)],
+   ["D) Compounded - in Month",cp_("W&M",R.inM),cp_("PCR - Sale",R.inM),cp_("PCR - Other",R.inM)],
+   ["&nbsp;&nbsp;&nbsp;&nbsp;Compounding Amount Rs. - in Month",cf_("W&M",R.inM),cf_("PCR - Sale",R.inM),cf_("PCR - Other",R.inM),1],
+   ["&nbsp;&nbsp;&nbsp;&nbsp;Compounding Amount Rs. - Progressive",cf_("W&M",R.prog),cf_("PCR - Sale",R.prog),cf_("PCR - Other",R.prog),1],
+   ["E) Decided by Conviction (M / Prog)",`${num(cw.conv_m)} / ${num(cw.conv_p)}`,`${num(c1.conv_m)} / ${num(c1.conv_p)}`,`${num(c2.conv_m)} / ${num(c2.conv_p)}`,0,1],
+   ["&nbsp;&nbsp;&nbsp;&nbsp;Fine Imposed Rs. (M / Prog)",`${inr(cw.fine_m)} / ${inr(cw.fine_p)}`,`${inr(c1.fine_m)} / ${inr(c1.fine_p)}`,`${inr(c2.fine_m)} / ${inr(c2.fine_p)}`,0,1],
+   ["&nbsp;&nbsp;&nbsp;&nbsp;Decided by Acquittal (M / Prog)",`${num(cw.acq_m)} / ${num(cw.acq_p)}`,`${num(c1.acq_m)} / ${num(c1.acq_p)}`,`${num(c2.acq_m)} / ${num(c2.acq_p)}`,0,1],
+   ["F) Sent to Court (M / Prog)",`${num(cw.sent_m)} / ${num(cw.sent_p)}`,`${num(c1.sent_m)} / ${num(c1.sent_p)}`,`${num(c2.sent_m)} / ${num(c2.sent_p)}`,0,1],
+   ["G) Pending at end - in Court",num(cw.pe_c),num(c1.pe_c),num(c2.pe_c)],
+   ["&nbsp;&nbsp;&nbsp;&nbsp;Pending at end - with Inspector",num(cw.pe_i),num(c1.pe_i),num(c2.pe_i)],
+   ["H) Pending >6 months with Inspector",num(cw.m6),num(c1.m6),num(c2.m6)]];
+  h+='<p style="font-size:13px;margin-top:10px"><b>Booking, Disposal and Pendency of Cases</b></p><div class="tw"><table class="rtab"><tr><th>Particulars</th><th>Purely W&M</th><th>PCR 33/51</th><th>PCR 39/63</th><th>Total</th></tr>'+
+   caseRows.map(r=>{const txt=r[5];const t=txt?"":(r[4]?inr(num(r[1])+num(r[2])+num(r[3])):num(r[1])+num(r[2])+num(r[3]));
+     const fmt=v=>r[4]&&!txt?inr(v):v;
+     return `<tr><td>${r[0]}</td><td class="n">${fmt(r[1])}</td><td class="n">${fmt(r[2])}</td><td class="n">${fmt(r[3])}</td><td class="n">${t}</td></tr>`}).join("")+
+   "</table></div>"+sig+"</div>";
+
+  // ---- I-4
+  rows=""; let t4m=0,t4p=0,t4fm=0,t4fp=0;
+  Object.entries(STAMPG).forEach(([g,ds],gi)=>{
+    ds.forEach((d,di)=>{
+      const k=g+" | "+d;
+      const a=sS(R.inM,x=>x.cat===k?x.qty:0),b=sS(R.prog,x=>x.cat===k?x.qty:0);
+      const fa=sS(R.inM,x=>x.cat===k?num(x.fee):0),fb=sS(R.prog,x=>x.cat===k?num(x.fee):0);
+      t4m+=a;t4p+=b;t4fm+=fa;t4fp+=fb;
+      rows+=`<tr><td>${di===0?gi+1:""}</td><td>${di===0?g:""}</td><td>${d}</td><td class="n">${a}</td><td class="n">${b}</td><td class="n">${inr(fa)}</td><td class="n">${inr(fb)}</td></tr>`;
+    });
+  });
+  h+='<div class="rsec">'+head("( I-4 ) Statistical Data of Weights & Measures Covered")+
+   '<div class="tw"><table class="rtab"><tr><th>Sr.</th><th>Weights & Measures</th><th>Denomination</th><th>Qty M</th><th>Qty Prog</th><th>Fees Rs. M</th><th>Fees Rs. Prog</th></tr>'+rows+
+   `<tr style="font-weight:700;background:#F0F3EE"><td></td><td>TOTAL</td><td></td><td class="n">${t4m}</td><td class="n">${t4p}</td><td class="n">${inr(t4fm)}</td><td class="n">${inr(t4fp)}</td></tr></table></div>`+sig+"</div>";
+
+  // ---- I-5
+  const vM=sE(R.inM,x=>x.vfee), cfM=sE(R.inM,x=>x.cfee), cfPr=sE(R.prog,x=>x.cfee);
+  const tcM=cnt(R.inM,x=>x.cs!=="None"), tcP=cnt(R.prog,x=>x.cs!=="None");
+  h+='<div class="rsec">'+head("( I-5 ) Verification Fees, Receipts, Campaigns & Compounding Fees")+
+   '<div class="tw"><table class="rtab"><tr><th>Particulars</th><th>In Month</th><th>Progressive</th></tr>'+
+   `<tr><td>Verification Fee Rs.</td><td class="n">${inr(vM)}</td><td class="n">${inr(vP)}</td></tr>`+
+   `<tr><td>Additional Fee Rs.</td><td class="n">${inr(aM)}</td><td class="n">${inr(aP)}</td></tr>`+
+   `<tr><td>Other Fees Rs.</td><td class="n">${inr(oM)}</td><td class="n">${inr(oP)}</td></tr>`+
+   `<tr><td>Achieved (Veri.+Add.) Rs. &nbsp;<small>Target Rs. ${inr(TGT)}</small></td><td class="n">${inr(vM+aM)}</td><td class="n">${inr(vP+aP)}</td></tr>`+
+   `<tr><td>Grand Total (Veri.+Add.+Other) Rs.</td><td class="n">${inr(vM+aM+oM)}</td><td class="n">${inr(vP+aP+oP)}</td></tr>`+
+   `<tr><td>Total Cases by Inspector</td><td class="n">${tcM}</td><td class="n">${tcP}</td></tr>`+
+   `<tr><td>Quality Cases</td><td class="n">${num(ms.qm)}</td><td class="n">${num(ms.qp)}</td></tr>`+
+   `<tr><td>Compounding Fees Rs.</td><td class="n">${inr(cfM)}</td><td class="n">${inr(cfPr)}</td></tr></table></div>`;
+  const chRows=M.ch.filter(c=>c.no||c.amt||c.date);
+  h+='<p style="font-size:13px;margin-top:10px"><b>Receipts credited to Government</b></p><div class="tw"><table class="rtab"><tr><th>Sr.</th><th>Challan No.</th><th>Date</th><th>Amount Rs.</th><th>Veri./Comp.</th><th>Bank/Treasury</th></tr>'+
+   (chRows.length?chRows.map((c,i)=>`<tr><td>${i+1}</td><td>${c.no}</td><td>${c.date}</td><td class="n">${inr(c.amt)}</td><td>${c.type}</td><td>${c.bank}</td></tr>`).join(""):'<tr><td colspan="6" style="text-align:center">NIL</td></tr>')+
+   `<tr style="font-weight:700"><td colspan="3">Total Amount in Month</td><td class="n">${inr(chRows.reduce((a,c)=>a+num(c.amt),0))}</td><td colspan="2"></td></tr></table></div>`;
+  const cpRows=M.cp.filter(c=>c.name);
+  h+='<p style="font-size:13px;margin-top:10px"><b>Campaigns in Month</b></p><div class="tw"><table class="rtab"><tr><th>Sr.</th><th>Name</th><th>Duration</th><th>Under Guidance</th><th>Inspections</th><th>Cases</th></tr>'+
+   (cpRows.length?cpRows.map((c,i)=>`<tr><td>${i+1}</td><td>${c.name}</td><td>${c.dur}</td><td>${c.guide}</td><td class="n">${num(c.insp)}</td><td class="n">${num(c.cases)}</td></tr>`).join(""):'<tr><td colspan="6" style="text-align:center">NIL</td></tr>')+"</table></div>";
+  let pt=[0,0,0,0];
+  h+='<p style="font-size:13px;margin-top:10px"><b>Pendency of Cases in Detail</b></p><div class="tw"><table class="rtab"><tr><th>Period</th><th>Insp. W&M</th><th>Insp. PCR</th><th>Court W&M</th><th>Court PCR</th></tr>'+
+   M.pd.map((r,i)=>{["a","b","c","d"].forEach((k,j)=>pt[j]+=num(r[k]));
+     return `<tr><td>${PD_PERIODS[i]}</td><td class="n">${num(r.a)}</td><td class="n">${num(r.b)}</td><td class="n">${num(r.c)}</td><td class="n">${num(r.d)}</td></tr>`}).join("")+
+   `<tr style="font-weight:700;background:#F0F3EE"><td>Total</td>${pt.map(v=>`<td class="n">${v}</td>`).join("")}</tr></table></div>`+sig+"</div>";
+
+  $("rpt").innerHTML=h;
+  $("printbtn").style.display="block";
+  document.body.classList.add("prnt");
+  showStamp("REPORT<br>READY");
+  setTimeout(()=>$("rpt").scrollIntoView({behavior:"smooth"}),300);
+}
+
+function dl(name,text,mime){
+  mime=mime||"text/csv";
+  if(window.AndroidBridge&&AndroidBridge.saveFile){AndroidBridge.saveFile(name,"\ufeff"+text,mime);showStamp("SAVED TO<br>DOWNLOADS");return}
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob(["\ufeff"+text],{type:mime}));
+  a.download=name; a.click(); URL.revokeObjectURL(a.href);
+}
+const q=s=>'"'+String(s).replace(/"/g,'""')+'"';
+function exportCSV(kind){
+  const m=$("x-month").value;
+  if(kind==="daily"){
+    const rows=load("lm_entries").filter(x=>x.date.startsWith(m)).sort((a,b)=>a.date.localeCompare(b.date));
+    if(!rows.length)return alert("No daily entries in "+m);
+    const csv=["Date,Establishment Name,Trade (I-2 category),Payer Type (I-3 category),Inspection (1/0),Verification Fee (Rs),Additional Fee (Rs),Other Fee (Rs),Case Booked,Compounded?,Compounding Fee (Rs),Remarks",
+      ...rows.map(x=>[ddmm(x.date),q(x.name),q(x.trade),q(x.payer),x.insp,x.vfee,x.afee,x.ofee||0,q(x.cs),x.comp,x.cfee,q(x.rem)].join(","))].join("\n");
+    dl(`DAILY_LOG_${m}.csv`,csv);
+  }else{
+    const rows=load("lm_stampings").filter(x=>x.date.startsWith(m)).sort((a,b)=>a.date.localeCompare(b.date));
+    if(!rows.length)return alert("No stamping entries in "+m);
+    const csv=["Date,Instrument Category (I-4),Qty Stamped,Premise,Fee/Unit (Rs),Verification (Rs),Additional (Rs),Total Fee (Rs),Establishment / Remarks",
+      ...rows.map(x=>[ddmm(x.date),q(x.cat),x.qty,q(x.prem||""),x.rate||0,x.base||0,x.add||0,x.fee||0,q(x.rem)].join(","))].join("\n");
+    dl(`STAMPING_LOG_${m}.csv`,csv);
+  }
+}
+function backup(){
+  dl(`metrology_backup_${today()}.json`,JSON.stringify({entries:load("lm_entries"),stampings:load("lm_stampings"),exported:new Date().toISOString()},null,1),"application/json");
+}
+function restore(inp){
+  const file=inp.files[0]; if(!file)return;
+  const r=new FileReader();
+  r.onload=()=>{try{
+    const d=JSON.parse(r.result);
+    if(!Array.isArray(d.entries))throw 0;
+    if(!confirm(`Restore ${d.entries.length} entries and ${(d.stampings||[]).length} stampings? This replaces current data.`))return;
+    save("lm_entries",d.entries); save("lm_stampings",d.stampings||[]);
+    showStamp("RESTORED<br>✓");
+  }catch(e){alert("That file is not a valid backup.")}};
+  r.readAsText(file); inp.value="";
+}
+function wipe(){
+  if(confirm("Erase ALL entries and stampings from this phone? Take a backup first.")&&confirm("Final confirmation — erase everything?")){
+    localStorage.removeItem("lm_entries");localStorage.removeItem("lm_stampings");
+    renderRecords();renderSummary();showStamp("ERASED");
+  }
+}
+
+if("serviceWorker" in navigator && location.protocol.startsWith("http")){
+  navigator.serviceWorker.register("sw.js");
+}
+</script>
+</body>
+</html>
